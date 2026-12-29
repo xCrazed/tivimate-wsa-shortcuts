@@ -2,6 +2,7 @@
 ;   Ctrl+Up / Ctrl+Down   TiviMate volume up / down
 ;   Ctrl+M                mute / unmute TiviMate
 ;   Ctrl+Left             Back
+; Add Alt (Ctrl+Alt+Up and so on) to use them while another window is in front
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 #UseHook true
@@ -9,6 +10,7 @@ InstallKeybdHook true
 
 VolumeStep := 5                     ; percent per key press
 WSA := "ahk_exe WsaClient.exe"      ; matches every WSA app window
+TiviMate := "TiviMate ahk_exe WsaClient.exe"   ; the TiviMate window itself
 
 ; Take keyboard priority again each time a WSA window comes to the front
 wasActive := false
@@ -30,6 +32,17 @@ CheckWindow() {
 *^m::ToggleMute()
 *^Left::
 *^NumpadLeft::GoBack()
+#HotIf
+
+; Ctrl+Alt versions work from any window, as long as TiviMate is open
+#HotIf WinExist(TiviMate)
+^!Up::
+^!NumpadUp::ChangeVolume(VolumeStep)
+^!Down::
+^!NumpadDown::ChangeVolume(-VolumeStep)
+^!m::ToggleMute()
+^!Left::
+^!NumpadLeft::GoBack()
 #HotIf
 
 ChangeVolume(step) {
@@ -91,11 +104,11 @@ AppAudio(exeName) {
 GoBack() {
     ; Send one "back" command straight to the window (WM_APPCOMMAND).
     ; Sending the Browser_Back key instead makes WSA go back twice.
-    if !(hwnd := WinActive(WSA))
+    if !(hwnd := WinActive(WSA) || WinExist(TiviMate))
         return
     PostMessage 0x319, hwnd, 1 << 16, , "ahk_id " hwnd
     Show("Back")
-    KeyWait RegExReplace(A_ThisHotkey, "[*^]")    ; once per press, even if held
+    KeyWait RegExReplace(A_ThisHotkey, "[*^!]")    ; once per press, even if held
 }
 
 Show(text) {
