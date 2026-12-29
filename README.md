@@ -44,3 +44,7 @@ Open the script in a text editor. Change `VolumeStep` for bigger or smaller volu
 - **The message appears but the sound doesn't change:** check that TiviMate is playing through the default Windows output device.
 
 This is an unofficial script and is not affiliated with TiviMate.
+
+## License
+
+[MIT](LICENSE)
