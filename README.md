@@ -4,9 +4,9 @@ A small [AutoHotkey v2](https://www.autohotkey.com) script that adds keyboard vo
 
 | Shortcut | Action |
 |---|---|
-| **Ctrl+Up** | Volume up 5% |
-| **Ctrl+Down** | Volume down 5% |
-| **Ctrl+M** | Mute / unmute |
+| **Ctrl+Up** | TiviMate volume up 5% |
+| **Ctrl+Down** | TiviMate volume down 5% |
+| **Ctrl+M** | Mute / unmute TiviMate |
 | **Ctrl+Left** | Back |
 
 The arrows on the number pad work too when Num Lock is off. A small message appears each time a shortcut runs.
@@ -31,7 +31,7 @@ WSA also has its own shortcut: **F11** switches an app in and out of full screen
 ## Good to know
 
 - The shortcuts only work while a WSA window is in front. They work in every WSA app, not only TiviMate.
-- The volume shortcuts change the Windows volume for the whole PC, on the default output device.
+- The volume and mute shortcuts only affect WSA, not the rest of your PC. They move its slider in the Windows volume mixer, so 100% is as loud as your overall Windows volume allows. Other WSA apps may share the same slider.
 - Back can close TiviMate when there is nothing left to go back to.
 
 ## Customize
@@ -41,7 +41,7 @@ Open the script in a text editor. Change `VolumeStep` for bigger or smaller volu
 ## Troubleshooting
 
 - **Nothing happens:** click inside the TiviMate window first. If WSA runs as administrator, the script has to as well.
-- **The message appears but the sound doesn't change:** check that TiviMate is playing through the default Windows output device.
+- **"No TiviMate sound to adjust" appears:** start playing a channel first, then try again.
 
 This is an unofficial script and is not affiliated with TiviMate.
 
